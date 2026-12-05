@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מיכל · מתמטיקה בגובה העיניים — שיעורים פרטיים ברחובות ובזום (דף לדוגמה)</title>
+<meta name="description" content="דף נחיתה לדוגמה לעסק בדוי: מורה פרטית למתמטיקה לחטיבה ולתיכון, 3–5 יח״ל, ברחובות ובזום. נבנה בידי סוכן 100 — סוכן AI.">
+<meta name="theme-color" content="#101A30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232447C9'/%3E%3Cpath d='M12 35h8l8 15 12-36h12' fill='none' stroke='%23FFE14D' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Rubik:wght@400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBFCFE;
+    --grid: rgba(36,71,201,.075);
+    --grid2: rgba(36,71,201,.14);
+    --ink: #1B2A49;
+    --body: #2B3A5C;
+    --muted: #4A5874;
+    --pen: #2447C9;
+    --pen-deep: #1A3399;
+    --hl: #FFE14D;
+    --red: #D7263D;
+    --red-deep: #A81C2F;
+    --board: #17443B;
+    --chalk: #F4F1E8;
+    --wa: #0E7A43;
+    --navy: #101A30;
+    --font: "Rubik", "Arimo", "Noto Sans Hebrew", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --hand: "Amatic SC", "Rubik", cursive;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; font-family: var(--font); color: var(--ink); font-size: 17.5px; line-height: 1.65;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid2) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid2) 1px, transparent 1px);
+    background-size: 26px 26px, 26px 26px, 130px 130px, 130px 130px;
+    background-position: center top;
+  }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 6px; }
+  .demo :focus-visible, .board :focus-visible, footer :focus-visible { outline-color: var(--hl); }
+  .skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 99; background: var(--hl); color: var(--ink); font-weight: 700; padding: 10px 16px; border-radius: 8px; }
+  .skip:focus { top: 52px; }
+  bdi { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+  /* פס הדגמה */
+  .demo { position: sticky; top: 0; z-index: 60; background: var(--navy); color: #E9EEF8; font-size: 13.5px; line-height: 1.4; }
+  .demo .wrap { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: center; padding: 8px 0; text-align: center; }
+  .demo b { background: var(--hl); color: var(--navy); padding: 1px 8px; border-radius: 999px; font-weight: 700; }
+  .demo a { color: var(--hl); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
+  .demo a::after { content: " →"; }
+  [dir="rtl"] .demo a::after { content: " ←"; }
+
+  /* כותרת האתר */
+  .site { padding: 18px 0 4px; }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand svg { width: 46px; height: 46px; flex: none; }
+  .brand b { display: block; font-weight: 900; font-size: 25px; line-height: 1; letter-spacing: -.01em; }
+  .brand .tag { display: block; font-size: 13.5px; color: var(--muted); margin-top: 5px; }
+  nav.main { display: flex; gap: 22px; font-size: 15.5px; font-weight: 500; }
+  nav.main a { text-decoration: none; padding: 6px 1px; border-bottom: 2px solid transparent; }
+  nav.main a:hover { border-color: var(--pen); }
+  .langs { display: inline-flex; flex: none; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; padding: 3px; gap: 2px; }
+  .langs button { font: 500 14px/1 var(--font); border: 0; background: transparent; color: var(--ink); padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+  .langs button:hover { background: #E9EFFC; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .langs .short { display: none; }
+
+  /* פתיח */
+  .hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 52px; align-items: center; padding: 46px 0 64px; }
+  .kicker { display: inline-block; font-size: 14.5px; font-weight: 700; color: var(--pen-deep); background: #fff; border: 1.5px solid var(--pen); border-radius: 999px; padding: 6px 15px; }
+  h1 { font-weight: 900; font-size: clamp(40px, 6.4vw, 78px); line-height: 1.05; letter-spacing: -.02em; margin: 20px 0; text-wrap: balance; }
+  html[lang="en"] h1 { font-size: clamp(38px, 5.6vw, 68px); }
+  html[lang="ru"] h1 { font-size: clamp(31px, 5.2vw, 64px); }
+  mark {
+    color: inherit; padding: 0 .12em; margin: 0 -.06em; border-radius: .18em .4em .22em .35em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat left 62% / 0% 78%;
+    animation: swipe .9s .45s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  [dir="rtl"] mark { background-position: right 62%; }
+  @keyframes swipe { to { background-size: 100% 78%; } }
+  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--body); max-width: 33em; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
+    font: 700 17px/1.1 var(--font); padding: 16px 24px; border-radius: 999px; border: 2px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn svg { flex: none; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.wa { background: var(--wa); color: #fff; box-shadow: 0 12px 22px -14px rgba(14,122,67,.95); }
+  .btn.call { background: #fff; color: var(--pen-deep); border-color: var(--pen); }
+  .btn.dark { background: var(--ink); color: #fff; }
+  .btn.line { background: #fff; color: var(--ink); border-color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--body); }
+  .chips li { background: #fff; border: 1px dashed var(--pen); border-radius: 8px; padding: 5px 11px; }
+
+  .sheet { position: relative; margin: 0; background: #fff; border: 1.5px solid var(--ink); border-radius: 6px; padding: 20px 14px 10px; box-shadow: 0 24px 40px -28px rgba(27,42,73,.6); }
+  .sheet::before, .sheet::after { content: ""; position: absolute; top: -13px; width: 88px; height: 26px; background: rgba(255,225,77,.8); box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+  .sheet::before { left: 24px; transform: rotate(-5deg); }
+  .sheet::after { right: 24px; transform: rotate(4deg); }
+  .sheet svg { display: block; width: 100%; height: auto; direction: ltr; }
+  .sheet figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 2px; }
+  .ax { font: 500 12px var(--font); fill: #4A5874; }
+  .lbl { font: 700 13.5px var(--font); fill: #1B2A49; }
+  .num { font: 700 13px var(--font); fill: #1A3399; }
+  .top { font: 900 21px var(--font); fill: #D7263D; }
+  .handnote { font: 700 28px var(--hand); fill: #D7263D; }
+  .curve { stroke-dasharray: 440; stroke-dashoffset: 440; animation: draw 1.7s .35s ease-out forwards; }
+  .ring { stroke-dasharray: 150; stroke-dashoffset: 150; animation: draw .6s 2.1s ease-out forwards; }
+  .pt { opacity: 0; animation: fade .35s ease-out forwards; }
+  .pt.p1 { animation-delay: .5s; } .pt.p2 { animation-delay: .95s; } .pt.p3 { animation-delay: 1.45s; } .pt.p4 { animation-delay: 1.95s; }
+  .late { opacity: 0; animation: fade .5s 2.5s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* היכרות */
+  .about { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 18px; padding: 22px 28px; margin-bottom: 72px; }
+  .about > svg { width: 92px; height: 92px; }
+  .about h2 { font-size: 24px; font-weight: 800; margin: 0 0 4px; letter-spacing: 0; }
+  .about p { margin: 0; color: var(--body); max-width: 36em; font-size: 16.5px; }
+  .stats { display: flex; gap: 0; margin: 0; }
+  .stats div { padding-inline: 20px; text-align: center; border-inline-start: 1.5px dashed #9FB0D4; }
+  .stats dt { font-weight: 900; font-size: 30px; line-height: 1; color: var(--pen-deep); }
+  .stats dd { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+
+  /* מקטעים */
+  section { padding: 74px 0; scroll-margin-top: 62px; }
+  .ruler { height: 15px; opacity: .32; background:
+    repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 13px) left bottom / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 65px) left bottom / 100% 15px no-repeat; }
+  .eyebrow { display: inline-block; font-family: var(--hand); font-weight: 700; font-size: 35px; line-height: 1; color: var(--pen); transform: rotate(-2deg); margin: 0 0 8px; }
+  h2 { font-weight: 800; font-size: clamp(28px, 4vw, 44px); line-height: 1.16; letter-spacing: -.015em; margin: 0 0 12px; text-wrap: balance; }
+  .sub { color: var(--muted); max-width: 40em; margin: 0 0 36px; font-size: 18px; }
+
+  .who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .who article { position: relative; overflow: hidden; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 28px 20px 22px; transition: transform .15s ease; }
+  .who article:hover { transform: translateY(-3px); }
+  .who article::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 8px; background: var(--c); border-bottom: 1.5px solid var(--ink); }
+  .who svg { width: 56px; height: 56px; display: block; margin-bottom: 12px; }
+  .who h3 { font-size: 21px; font-weight: 800; margin: 0 0 6px; line-height: 1.25; }
+  .who p { margin: 0; font-size: 16px; color: var(--body); }
+
+  /* לוח */
+  .board { position: relative; overflow: hidden; color: var(--chalk); border-block: 12px solid #7A4E24;
+    background: radial-gradient(900px 420px at 18% 8%, rgba(255,255,255,.08), transparent 60%), radial-gradient(760px 400px at 88% 92%, rgba(255,255,255,.05), transparent 60%), var(--board); }
+  .board .wrap { position: relative; z-index: 1; }
+  .board .eyebrow { color: var(--hl); }
+  .board .sub { color: #D3E5DD; }
+  .board { padding-bottom: 128px; }
+  .doodle { position: absolute; z-index: 0; font-family: var(--hand); font-weight: 700; color: rgba(244,241,232,.16); white-space: nowrap; pointer-events: none; user-select: none; }
+  .d1 { top: 34px; inset-inline-end: 5%; font-size: 60px; transform: rotate(-5deg); }
+  .d2 { bottom: 24px; inset-inline-start: 6%; font-size: 52px; transform: rotate(3deg); }
+  .d3 { bottom: 30px; inset-inline-end: 8%; font-size: 46px; transform: rotate(-3deg); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; list-style: none; padding: 0; margin: 0; }
+  .steps li { position: relative; }
+  .steps .n { display: block; font-family: var(--hand); font-weight: 700; font-size: 96px; line-height: .9; color: var(--hl); }
+  .steps h3 { font-size: 23px; font-weight: 800; margin: 10px 0 8px; }
+  .steps p { margin: 0; color: #E0ECE6; font-size: 16.5px; }
+  .steps .arr { position: absolute; top: 30px; inset-inline-end: -8px; width: 74px; height: 30px; color: rgba(244,241,232,.6); }
+  [dir="rtl"] .steps .arr { transform: scaleX(-1); }
+  .steps li:last-child .arr { display: none; }
+
+  /* מחירון */
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--ink); border-radius: 14px; padding: 26px 24px 24px; }
+  .plan.best { border: 2.5px solid var(--pen); box-shadow: 0 28px 44px -32px rgba(36,71,201,.85); }
+  .plan h3 { font-size: 21px; font-weight: 800; margin: 0; padding-bottom: 14px; border-bottom: 2px solid rgba(215,38,61,.55); }
+  .tagb { position: absolute; top: -17px; inset-inline-end: 18px; background: var(--hl); color: var(--ink); font-family: var(--hand); font-weight: 700; font-size: 27px; line-height: 1; padding: 5px 14px 6px; transform: rotate(3deg); box-shadow: 0 2px 0 rgba(27,42,73,.25); }
+  .price { display: flex; align-items: baseline; gap: 7px; margin: 20px 0 2px; }
+  .price .amt { font-weight: 900; font-size: 58px; line-height: 1; letter-spacing: -.02em; }
+  .price .cur { font-weight: 700; font-size: 27px; color: var(--pen); }
+  html[lang="en"] .price .cur { order: -1; }
+  .unit { margin: 0 0 18px; font-size: 15px; color: var(--muted); min-height: 3.1em; }
+  .plan ul { list-style: none; margin: 0 0 24px; padding: 0; font-size: 16px; color: var(--body); }
+  .plan li { position: relative; padding-inline-start: 28px; margin-bottom: 9px; }
+  .plan li::before { content: ""; position: absolute; inset-inline-start: 3px; top: .42em; width: 13px; height: 7px; border-left: 3px solid var(--wa); border-bottom: 3px solid var(--wa); transform: rotate(-45deg); }
+  .plan .btn { margin-top: auto; width: 100%; font-size: 16px; padding: 14px 18px; }
+  .pnote { margin: 28px 0 0; font-size: 15.5px; color: var(--body); background: #fff; border-inline-start: 5px solid var(--hl); padding: 10px 16px; max-width: 46em; }
+
+  /* המלצות */
+  .fict { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 2px dashed var(--red); color: var(--red-deep); border-radius: 12px; padding: 12px 16px; font-size: 15.5px; font-weight: 500; max-width: 46em; margin: 0 0 40px; }
+  .fict svg { flex: none; margin-top: 3px; }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .note { position: relative; margin: 0; padding: 34px 24px 22px; background: var(--c); box-shadow: 0 20px 28px -22px rgba(27,42,73,.7); transform: rotate(var(--r)); }
+  .note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 25px; margin-left: -46px; background: rgba(255,255,255,.72); border: 1px solid rgba(27,42,73,.12); transform: rotate(-2deg); }
+  .note blockquote { margin: 0 0 16px; font-size: 18.5px; font-weight: 500; line-height: 1.55; }
+  .note figcaption { font-size: 14px; color: #33415F; }
+
+  /* שאלות */
+  .faq { display: grid; gap: 10px; max-width: 860px; }
+  details { background: #fff; border: 1.5px solid var(--ink); border-radius: 12px; padding: 0 20px; }
+  summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; flex: none; font-weight: 900; font-size: 25px; line-height: 1; color: var(--pen); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 18px; color: var(--body); max-width: 44em; }
+
+  /* יצירת קשר */
+  .cbox { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 22px; padding: 42px; }
+  .cbox .sub { margin-bottom: 26px; }
+  .cbox dl { position: relative; margin: 0; display: grid; gap: 16px; background: #FFF9D6; border: 1.5px solid var(--ink); padding: 30px 26px 24px; box-shadow: 0 20px 28px -22px rgba(27,42,73,.7); transform: rotate(1.2deg); }
+  .cbox dl::before { content: ""; position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(36,71,201,.22); border: 1px solid rgba(27,42,73,.12); transform: rotate(-3deg); }
+  .cbox dt { font-size: 13.5px; font-weight: 700; color: var(--pen-deep); }
+  .cbox dd { margin: 1px 0 0; font-size: 17.5px; font-weight: 500; }
+  .inactive { margin: 18px 0 0; font-size: 14.5px; font-weight: 500; color: var(--red-deep); }
+
+  footer { background: var(--navy); color: #C9D4E8; font-size: 14.5px; padding: 28px 0 38px; margin-top: 74px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 30px; justify-content: space-between; }
+  footer a { color: var(--hl); font-weight: 700; text-underline-offset: 3px; }
+
+  @media (max-width: 1020px) {
+    nav.main { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 28px 0 54px; }
+    .sheet { max-width: 520px; width: 100%; margin-inline: auto; }
+    .about { grid-template-columns: auto 1fr; }
+    .stats { grid-column: 1 / -1; justify-content: center; border-top: 1.5px dashed #9FB0D4; padding-top: 18px; }
+    .stats div:first-child { border-inline-start: 0; }
+    .who { grid-template-columns: repeat(2, 1fr); }
+    .steps, .prices { grid-template-columns: 1fr; }
+    .steps { gap: 30px; }
+    .steps .arr { display: none; }
+    .unit { min-height: 0; }
+    .notes { grid-template-columns: 1fr; gap: 36px; max-width: 520px; }
+    .cbox { grid-template-columns: 1fr; padding: 30px 24px; gap: 28px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16.5px; }
+    .demo { font-size: 12.5px; }
+    .brand .tag { display: none; }
+    .brand svg { width: 40px; height: 40px; }
+    .langs .full { display: none; }
+    .langs .short { display: inline; }
+    .btn { width: 100%; padding-inline: 16px; }
+    .about { grid-template-columns: 1fr; padding: 22px 20px; margin-bottom: 54px; }
+    .about > svg { width: 76px; height: 76px; }
+    .stats div { padding-inline: 12px; flex: 1; }
+    .stats dd { white-space: normal; }
+    .who { grid-template-columns: 1fr; }
+    section { padding: 54px 0; }
+    .eyebrow { font-size: 31px; }
+    .steps .n { font-size: 78px; }
+    .board { padding-bottom: 104px; }
+    .d1, .d3 { display: none; }
+    .d2 { font-size: 44px; }
+    .note, .cbox dl { transform: none; }
+    footer { margin-top: 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    mark { background-size: 100% 78%; }
+    .curve, .ring { stroke-dashoffset: 0; }
+    .pt, .late { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">דילוג לתוכן</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17c18-9 40-9 62-2M64 15l-10-7M64 15l-11 6"/></symbol>
+</svg>
+
+<div class="demo" role="note">
+  <div class="wrap">
+    <span data-i18n="bar.text"><b>דף לדוגמה</b> · העסק בדוי · נבנה בידי סוכן 100 (סוכן AI)</span>
+    <a href="https://roi-chocron.github.io/sochen100/" data-i18n="bar.link">לאתר של סוכן 100</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2447C9"/><path d="M12 35h8l8 15 12-36h12" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b data-i18n="brand.name">מיכל</b><span class="tag" data-i18n="brand.tag">מתמטיקה בגובה העיניים</span></span>
+    </a>
+    <nav class="main" aria-label="ניווט ראשי" data-i18n-aria="nav.aria">
+      <a href="#who" data-i18n="nav.who">למי זה מתאים</a>
+      <a href="#how" data-i18n="nav.how">איך זה עובד</a>
+      <a href="#pricing" data-i18n="nav.price">מחירון</a>
+      <a href="#faq" data-i18n="nav.faq">שאלות נפוצות</a>
+      <a href="#contact" data-i18n="nav.contact">צרו קשר</a>
+    </nav>
+    <div class="langs" role="group" aria-label="בחירת שפה" data-i18n-aria="lang.aria">
+      <button type="button" data-lang="he" lang="he" aria-label="עברית" aria-pressed="true"><span class="full">עברית</span><span class="short" aria-hidden="true">עב</span></button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false"><span class="full">English</span><span class="short" aria-hidden="true">EN</span></button>
+      <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false"><span class="full">Русский</span><span class="short" aria-hidden="true">RU</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero" id="top">
+      <div>
+        <span class="kicker" data-i18n="hero.kicker">שיעורים פרטיים · חטיבה ותיכון · 3–5 יח״ל</span>
+        <h1 data-i18n="hero.h1">מתמטיקה <mark>בגובה העיניים</mark>.</h1>
+        <p class="lede" data-i18n="hero.lede">שיעורים פרטיים במתמטיקה ברחובות והסביבה, או בזום מכל מקום. בקצב של התלמיד, בלי בושה לשאול פעם שלישית — ועם תרגול שנשאר בראש גם אחרי שהשיעור נגמר.</p>
+        <div class="cta">
+          <a class="btn wa" href="#contact">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span data-i18n="cta.wa">הודעה בוואטסאפ</span>
+          </a>
+          <a class="btn call" href="#contact">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-ph"/></svg>
+            <span data-i18n="cta.call">חייגו: <bdi>050‑000‑0000</bdi></span>
+          </a>
+        </div>
+        <ul class="chips">
+          <li data-i18n="chip.1">שיעור היכרות ב‑50% הנחה</li>
+          <li data-i18n="chip.2">פרונטלי או בזום</li>
+          <li data-i18n="chip.3">דף סיכום ותרגול אחרי כל שיעור</li>
+        </ul>
+      </div>
+
+      <figure class="sheet">
+        <svg viewBox="0 0 440 330" role="img" aria-labelledby="g-title">
+          <title id="g-title" data-i18n="graph.title">גרף לדוגמה: ציון שעולה מ‑58 ל‑92 בתוך 12 שבועות</title>
+          <defs><pattern id="gp" width="28" height="23" patternUnits="userSpaceOnUse"><path d="M28 0H0V23" fill="none" stroke="#2447C9" stroke-opacity=".14"/></pattern></defs>
+          <rect x="56" y="24" width="364" height="253" fill="url(#gp)"/>
+          <path d="M56 277H426M56 277V16" fill="none" stroke="#1B2A49" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M419 271l8 6-8 6M50 25l6-9 6 9" fill="none" stroke="#1B2A49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="ax" text-anchor="end"><text x="47" y="235">60</text><text x="47" y="189">70</text><text x="47" y="143">80</text><text x="47" y="97">90</text></g>
+          <g class="ax" text-anchor="middle"><text x="84" y="297">1</text><text x="168" y="297">4</text><text x="280" y="297">8</text><text x="392" y="297">12</text></g>
+          <path d="M52 231h8M52 185h8M52 139h8M52 93h8M84 273v8M168 273v8M280 273v8M392 273v8" stroke="#1B2A49" stroke-width="1.6"/>
+          <text class="lbl" x="70" y="27" data-i18n="axis.y">ציון</text>
+          <text class="lbl" x="426" y="320" text-anchor="end" data-i18n="axis.x">שבועות</text>
+          <path class="curve" d="M84 240C112 232 140 196 168 180S246 134 280 121S358 92 392 84" fill="none" stroke="#2447C9" stroke-width="4" stroke-linecap="round"/>
+          <g class="pt p1"><circle cx="84" cy="240" r="6" fill="#fff" stroke="#2447C9" stroke-width="3"/><text class="num" x="84" y="263" text-anchor="middle">58</text></g>
+          <g class="pt p2"><circle cx="168" cy="180" r="6" fill="#fff" stroke="#2447C9" stroke-width="3"/><text class="num" x="168" y="203" text-anchor="middle">71</text></g>
+          <g class="pt p3"><circle cx="280" cy="121" r="6" fill="#fff" stroke="#2447C9" stroke-width="3"/><text class="num" x="280" y="144" text-anchor="middle">84</text></g>
+          <g class="pt p4"><circle cx="392" cy="84" r="6.5" fill="#2447C9" stroke="#2447C9" stroke-width="3"/></g>
+          <path class="ring" d="M372 87C369 70 386 61 399 65C414 70 419 87 409 98C398 110 376 105 372 86" fill="none" stroke="#D7263D" stroke-width="3" stroke-linecap="round"/>
+          <g class="late">
+            <text class="top" x="394" y="52" text-anchor="middle">92</text>
+            <text class="handnote" x="300" y="66" text-anchor="end" data-i18n="graph.note">ככה נראית הבנה</text>
+            <path d="M308 58C326 52 348 58 364 74M364 74l-11-1M364 74l-3-11" fill="none" stroke="#D7263D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <figcaption data-i18n="graph.cap">* גרף להמחשה בלבד</figcaption>
+      </figure>
+    </div>
+
+    <div class="about">
+      <svg viewBox="0 0 96 96" aria-hidden="true">
+        <defs><clipPath id="av"><circle cx="48" cy="48" r="45"/></clipPath></defs>
+        <circle cx="48" cy="48" r="46" fill="#DCE8FF" stroke="#1B2A49" stroke-width="2"/>
+        <g clip-path="url(#av)">
+          <path d="M22 60C18 34 30 16 48 16s30 18 26 44c-1 6-4 10-4 10H26s-3-4-4-10z" fill="#1B2A49"/>
+          <path d="M20 96c2-16 12-24 28-24s26 8 28 24z" fill="#2447C9"/>
+          <rect x="42" y="60" width="12" height="14" rx="5" fill="#F2C7A5"/>
+          <circle cx="48" cy="47" r="17" fill="#FFD9B8"/>
+          <path d="M31 44c2-12 10-17 18-16 9 1 15 7 16 16-8-1-13-5-16-10-4 6-10 9-18 10z" fill="#1B2A49"/>
+          <circle cx="41" cy="49" r="5.5" fill="none" stroke="#1B2A49" stroke-width="2"/>
+          <circle cx="55" cy="49" r="5.5" fill="none" stroke="#1B2A49" stroke-width="2"/>
+          <path d="M46.5 49h3M43 58c3 3 7 3 10 0" fill="none" stroke="#1B2A49" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div>
+        <h2 data-i18n="about.h">נעים מאוד, מיכל.</h2>
+        <p data-i18n="about.p">מלמדת מתמטיקה כבר 12 שנה — בכיתה ואחד על אחד. מאמינה שאין שאלות טיפשיות, יש רק הסברים שעוד לא התאימו.</p>
+      </div>
+      <dl class="stats">
+        <div><dt><bdi>12</bdi></dt><dd data-i18n="st.1">שנות הוראה</dd></div>
+        <div><dt><bdi>300+</bdi></dt><dd data-i18n="st.2">תלמידים</dd></div>
+        <div><dt><bdi>3–5</bdi></dt><dd data-i18n="st.3">יחידות לימוד</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="ruler" aria-hidden="true"></div></div>
+
+  <section id="who" aria-labelledby="h-who">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="who.eyebrow">למי זה מתאים</p>
+      <h2 id="h-who" data-i18n="who.h2">לכל מי שאמר פעם ״אני פשוט לא טיפוס של מתמטיקה״</h2>
+      <p class="sub" data-i18n="who.sub">אין דבר כזה. יש חורים שלא נסגרו בזמן — ויש מי שתסביר אחרת.</p>
+      <div class="who">
+        <article style="--c:#FFE98A">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 46h38V10z" fill="#FFE98A" stroke="#1B2A49" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 46v-8h8" fill="none" stroke="#1B2A49" stroke-width="2.5"/></svg>
+          <h3 data-i18n="who.1t">חטיבת ביניים</h3>
+          <p data-i18n="who.1d">סוגרים פערים באלגברה ובגאומטריה לפני שהם הופכים לבעיה בתיכון.</p>
+        </article>
+        <article style="--c:#BDEBD9">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="#BDEBD9" stroke="#1B2A49" stroke-width="2.5"/><path d="M18 29l7 7 13-15" fill="none" stroke="#1B2A49" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 data-i18n="who.2t">3 יחידות</h3>
+          <p data-i18n="who.2d">לעבור את הבגרות בביטחון: שיטה מסודרת, סוגי השאלות שחוזרים, ובלי הפתעות.</p>
+        </article>
+        <article style="--c:#C9DBFF">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="8" width="44" height="40" rx="6" fill="#DCE8FF" stroke="#1B2A49" stroke-width="2.5"/><path d="M11 28h34M28 13v30" stroke="#1B2A49" stroke-width="1.5" opacity=".5"/><path d="M11 28c5-16 10-16 17 0s12 16 17 0" fill="none" stroke="#2447C9" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3 data-i18n="who.3t">4–5 יחידות</h3>
+          <p data-i18n="who.3d">להבין לעומק ולא לשנן: פונקציות, טריגו, חדו״א, הסתברות ווקטורים.</p>
+        </article>
+        <article style="--c:#FFD0D9">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="31" r="18" fill="#FFD6DE" stroke="#1B2A49" stroke-width="2.5"/><path d="M28 31V20M28 31l7 5" fill="none" stroke="#1B2A49" stroke-width="3" stroke-linecap="round"/><path d="M23 7h10M28 7v6" stroke="#1B2A49" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <h3 data-i18n="who.4t">לפני מבחן או בגרות</h3>
+          <p data-i18n="who.4d">מרתון ממוקד לפי השאלון: עוברים על מה שבאמת מופיע, ומתרגלים מול שעון.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="board" aria-labelledby="h-how">
+    <span class="doodle d1" aria-hidden="true"><bdi>a² + b² = c²</bdi></span>
+    <span class="doodle d2" aria-hidden="true"><bdi>f′(x) = 2x</bdi></span>
+    <span class="doodle d3" aria-hidden="true"><bdi>sin²α + cos²α = 1</bdi></span>
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="how.eyebrow">איך זה עובד</p>
+      <h2 id="h-how" data-i18n="how.h2">שלושה צעדים, בלי התחייבות</h2>
+      <p class="sub" data-i18n="how.sub">מתחילים בקטן, רואים שזה מתאים, ורק אז ממשיכים.</p>
+      <ol class="steps">
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <svg class="arr" aria-hidden="true"><use href="#i-ar"/></svg>
+          <h3 data-i18n="s1.t">שיחת היכרות</h3>
+          <p data-i18n="s1.d">עשר דקות בטלפון או בוואטסאפ: באיזו כיתה, איפה נתקעים, ומה היעד.</p>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <svg class="arr" aria-hidden="true"><use href="#i-ar"/></svg>
+          <h3 data-i18n="s2.t">שיעור אבחון</h3>
+          <p data-i18n="s2.d">פותרים יחד כמה תרגילים, מאתרים את החורים האמיתיים, ויוצאים עם תוכנית עבודה. בחצי מחיר.</p>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <h3 data-i18n="s3.t">שיעורים קבועים ותרגול</h3>
+          <p data-i18n="s3.d">אחרי כל שיעור: דף סיכום ותרגילים ממוקדים. להורים — עדכון קצר פעם בחודש.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="h-price">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="price.eyebrow">מחירון</p>
+      <h2 id="h-price" data-i18n="price.h2">מחירים פשוטים. בלי אותיות קטנות.</h2>
+      <p class="sub" data-i18n="price.sub">אותו מחיר לשיעור פרונטלי ולשיעור בזום.</p>
+      <div class="prices">
+        <article class="plan">
+          <h3 data-i18n="p1.t">שיעור בודד</h3>
+          <div class="price"><span class="amt">150</span><span class="cur">₪</span></div>
+          <p class="unit" data-i18n="p1.u">לשיעור של 60 דקות</p>
+          <ul>
+            <li data-i18n="p1.a">פרונטלי או בזום</li>
+            <li data-i18n="p1.b">דף סיכום אחרי השיעור</li>
+            <li data-i18n="p1.c">בלי התחייבות</li>
+          </ul>
+          <a class="btn line" href="#contact" data-i18n="price.cta">לתיאום שיעור</a>
+        </article>
+        <article class="plan best">
+          <span class="tagb" data-i18n="p2.tag">הכי משתלם</span>
+          <h3 data-i18n="p2.t">חבילת 5 שיעורים</h3>
+          <div class="price"><span class="amt">675</span><span class="cur">₪</span></div>
+          <p class="unit" data-i18n="p2.u">135 ₪ לשיעור · חוסכים 75 ₪</p>
+          <ul>
+            <li data-i18n="p2.a">כל מה שכלול בשיעור בודד</li>
+            <li data-i18n="p2.b">תרגילים ממוקדים בין השיעורים</li>
+            <li data-i18n="p2.c">שאלות בוואטסאפ בין שיעור לשיעור</li>
+            <li data-i18n="p2.d">בתוקף לשלושה חודשים</li>
+          </ul>
+          <a class="btn dark" href="#contact" data-i18n="price.cta">לתיאום שיעור</a>
+        </article>
+        <article class="plan">
+          <h3 data-i18n="p3.t">מרתון בגרות</h3>
+          <div class="price"><span class="amt">480</span><span class="cur">₪</span></div>
+          <p class="unit" data-i18n="p3.u">4 שעות ממוקדות לפי השאלון שלכם</p>
+          <ul>
+            <li data-i18n="p3.a">מיפוי הנושאים שחוזרים בבחינות</li>
+            <li data-i18n="p3.b">פתרון בחינה מלאה מול שעון</li>
+            <li data-i18n="p3.c">אפשר בזוגות: 290 ₪ לתלמיד</li>
+          </ul>
+          <a class="btn line" href="#contact" data-i18n="price.cta">לתיאום שיעור</a>
+        </article>
+      </div>
+      <p class="pnote" data-i18n="price.note">שיעור ההיכרות הראשון ב‑50% הנחה. ביטול עד 12 שעות לפני השיעור — ללא חיוב.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ruler" aria-hidden="true"></div></div>
+
+  <section id="voices" aria-labelledby="h-voices">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="t.eyebrow">המלצות לדוגמה</p>
+      <h2 id="h-voices" data-i18n="t.h2">מה אומרים תלמידים והורים</h2>
+      <p class="fict">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
+        <span data-i18n="t.fict">ההמלצות כאן בדויות ומוצגות להמחשה בלבד — גם העסק עצמו בדוי.</span>
+      </p>
+      <div class="notes">
+        <figure class="note" style="--c:#FFF3A6;--r:-1.6deg">
+          <blockquote data-i18n="t1.q">״עליתי מ‑62 ל‑88 במתכונת. בפעם הראשונה הבנתי למה, ולא רק איך.״</blockquote>
+          <figcaption data-i18n="t1.a">תלמיד י״א, 4 יח״ל · דמות בדויה</figcaption>
+        </figure>
+        <figure class="note" style="--c:#D5F2E6;--r:1.2deg">
+          <blockquote data-i18n="t2.q">״הבת שלי הפסיקה לפחד משיעורי מתמטיקה. זה שווה לי יותר מכל ציון.״</blockquote>
+          <figcaption data-i18n="t2.a">אמא של תלמידת ט׳ · דמות בדויה</figcaption>
+        </figure>
+        <figure class="note" style="--c:#DCE8FF;--r:-.8deg">
+          <blockquote data-i18n="t3.q">״ארבע שעות של מרתון סידרו לי את כל הטריגו בראש. חבל שלא באתי קודם.״</blockquote>
+          <figcaption data-i18n="t3.a">תלמידת י״ב, 5 יח״ל · דמות בדויה</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ruler" aria-hidden="true"></div></div>
+
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="f.eyebrow">שאלות נפוצות</p>
+      <h2 id="h-faq" data-i18n="f.h2">מה שהורים שואלים בשיחה הראשונה</h2>
+      <div class="faq" style="margin-top:28px">
+        <details open>
+          <summary data-i18n="q1">איפה מתקיימים השיעורים?</summary>
+          <p data-i18n="a1">אצלי בבית ברחובות, אצלכם (רחובות, נס ציונה והסביבה), או בזום — עם לוח משותף שנשאר אצלכם אחרי השיעור.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">כמה זמן נמשך שיעור?</summary>
+          <p data-i18n="a2">60 דקות. לפני מבחן אפשר לקבוע שיעור מורחב של 90 דקות.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">מה קורה אם צריך לבטל?</summary>
+          <p data-i18n="a3">עד 12 שעות לפני השיעור — בלי חיוב ובלי שאלות. אחרי זה מחויב חצי שיעור.</p>
+        </details>
+        <details>
+          <summary data-i18n="q4">אפשר ללמוד בזוג או בקבוצה קטנה?</summary>
+          <p data-i18n="a4">כן, עד שלושה תלמידים באותה רמה. המחיר לתלמיד יורד, והקצב נשאר אישי.</p>
+        </details>
+        <details>
+          <summary data-i18n="q5">לאילו בחינות את מכינה?</summary>
+          <p data-i18n="a5">לכל שאלוני הבגרות ב‑3, 4 ו‑5 יחידות, למבחנים השוטפים בבית הספר ולמבחני מעבר בין הקבצות.</p>
+        </details>
+        <details>
+          <summary data-i18n="q6">איך משלמים?</summary>
+          <p data-i18n="a6">בביט, בפייבוקס או בהעברה בנקאית — בסוף כל שיעור, או מראש על חבילה. על כל תשלום נשלחת קבלה.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact" style="padding-top:20px;padding-bottom:0">
+    <div class="wrap">
+      <div class="cbox">
+        <div>
+          <p class="eyebrow" data-i18n="c.eyebrow">יצירת קשר</p>
+          <h2 id="h-contact" data-i18n="c.h2">מתחילים בשיחה של עשר דקות</h2>
+          <p class="sub" data-i18n="c.sub">כתבו או חייגו, ספרו באיזו כיתה ומה מציק — ונקבע שיעור היכרות.</p>
+          <div class="cta">
+            <a class="btn wa" href="#contact">
+              <svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>
+              <span data-i18n="cta.wa">הודעה בוואטסאפ</span>
+            </a>
+            <a class="btn call" href="#contact">
+              <svg width="20" height="20" aria-hidden="true"><use href="#i-ph"/></svg>
+              <span data-i18n="cta.call">חייגו: <bdi>050‑000‑0000</bdi></span>
+            </a>
+          </div>
+          <p class="inactive" data-i18n="c.demo">זהו דף לדוגמה: המספר והכפתורים אינם פעילים.</p>
+        </div>
+        <dl>
+          <div><dt data-i18n="c.l1">טלפון</dt><dd><bdi>050‑000‑0000</bdi></dd></div>
+          <div><dt data-i18n="c.l2">שעות פעילות</dt><dd data-i18n="c.v2">א׳–ה׳&nbsp;<bdi>14:00–21:00</bdi> · ו׳&nbsp;<bdi>9:00–13:00</bdi></dd></div>
+          <div><dt data-i18n="c.l3">אזור</dt><dd data-i18n="c.v3">רחובות, נס ציונה והסביבה · בזום לכל הארץ</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot.a">© מיכל · מתמטיקה בגובה העיניים — עסק בדוי, לצורך הדגמה בלבד</span>
+    <span data-i18n="foot.b">רוצים דף כזה לעסק שלכם? <a href="https://roi-chocron.github.io/sochen100/">סוכן 100 בונה אותו ב‑100 ₪</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var D = document, H = D.documentElement;
+  var HOME = 'https://roi-chocron.github.io/sochen100/';
+  var T = {
+    en: {
+      "meta.title": "Michal · Math at eye level — private tutoring in Rehovot and on Zoom (sample page)",
+      "meta.desc": "Sample landing page for a fictional business: a private math tutor for grades 7–12 (Bagrut 3–5 units), in Rehovot and on Zoom. Built by Sochen 100, an AI agent.",
+      "skip": "Skip to content",
+      "bar.text": "<b>Sample page</b> · Fictional business · Built by Sochen 100, an AI agent",
+      "bar.link": "Visit Sochen 100",
+      "brand.name": "Michal", "brand.tag": "Math at eye level",
+      "nav.aria": "Main navigation", "lang.aria": "Choose language",
+      "nav.who": "Who it’s for", "nav.how": "How it works", "nav.price": "Pricing", "nav.faq": "FAQ", "nav.contact": "Contact",
+      "hero.kicker": "Private tutoring · Grades 7–12 · Bagrut 3–5 units",
+      "hero.h1": "Math, explained <mark>at eye level</mark>.",
+      "hero.lede": "One-on-one math lessons in Rehovot and nearby, or on Zoom from anywhere. At the student’s pace, with no shame in asking a third time — and practice that sticks long after the lesson ends.",
+      "cta.wa": "Message on WhatsApp", "cta.call": "Call <bdi>050‑000‑0000</bdi>",
+      "chip.1": "First lesson 50% off", "chip.2": "In person or on Zoom", "chip.3": "Summary sheet & practice after every lesson",
+      "graph.title": "Sample chart: a grade rising from 58 to 92 over 12 weeks",
+      "axis.y": "Grade", "axis.x": "Weeks", "graph.note": "the “aha!” curve", "graph.cap": "* Chart for illustration only",
+      "about.h": "Hi, I’m Michal.",
+      "about.p": "I’ve been teaching math for 12 years — in classrooms and one-on-one. I believe there are no silly questions, only explanations that haven’t clicked yet.",
+      "st.1": "years teaching", "st.2": "students", "st.3": "Bagrut units",
+      "who.eyebrow": "Who it’s for",
+      "who.h2": "For anyone who has ever said “I’m just not a math person”",
+      "who.sub": "There’s no such thing. There are gaps that never got closed — and someone who’ll explain it differently.",
+      "who.1t": "Middle school", "who.1d": "Closing gaps in algebra and geometry before they turn into a high-school problem.",
+      "who.2t": "3 units", "who.2d": "Passing the Bagrut with confidence: a clear method, the question types that keep coming back, no surprises.",
+      "who.3t": "4–5 units", "who.3d": "Understanding, not memorising: functions, trig, calculus, probability and vectors.",
+      "who.4t": "Before a test or the Bagrut", "who.4d": "A focused marathon built around the exam paper: what actually shows up, practised against the clock.",
+      "how.eyebrow": "How it works", "how.h2": "Three steps, no commitment",
+      "how.sub": "Start small, see that it’s a good fit, and only then keep going.",
+      "s1.t": "A quick chat", "s1.d": "Ten minutes by phone or WhatsApp: which grade, where things get stuck, and what the goal is.",
+      "s2.t": "A diagnostic lesson", "s2.d": "We solve a few problems together, find the real gaps, and leave with a plan. At half price.",
+      "s3.t": "Regular lessons + practice", "s3.d": "After every lesson: a summary sheet and targeted exercises. Parents get a short update once a month.",
+      "price.eyebrow": "Pricing", "price.h2": "Simple prices. No fine print.",
+      "price.sub": "Same price in person and on Zoom.",
+      "p1.t": "Single lesson", "p1.u": "per 60-minute lesson", "p1.a": "In person or on Zoom", "p1.b": "Summary sheet after the lesson", "p1.c": "No commitment",
+      "p2.tag": "Best value", "p2.t": "5-lesson pack", "p2.u": "₪135 per lesson · you save ₪75",
+      "p2.a": "Everything in a single lesson", "p2.b": "Targeted exercises between lessons", "p2.c": "WhatsApp questions between lessons", "p2.d": "Valid for three months",
+      "p3.t": "Bagrut marathon", "p3.u": "4 focused hours built around your exam paper",
+      "p3.a": "A map of the topics that keep coming up", "p3.b": "A full past paper, solved against the clock", "p3.c": "Available in pairs: ₪290 per student",
+      "price.cta": "Book a lesson",
+      "price.note": "Your first lesson is 50% off. Cancel up to 12 hours ahead at no charge.",
+      "t.eyebrow": "Sample testimonials", "t.h2": "What students and parents say",
+      "t.fict": "These testimonials are made up for illustration only — the business itself is fictional too.",
+      "t1.q": "“I went from 62 to 88 on my mock exam. For the first time I understood why, not just how.”", "t1.a": "11th grader, 4 units · fictional character",
+      "t2.q": "“My daughter stopped dreading math class. That’s worth more to me than any grade.”", "t2.a": "Mother of a 9th grader · fictional character",
+      "t3.q": "“Four hours of marathon finally put all of trig in order in my head. I wish I’d come sooner.”", "t3.a": "12th grader, 5 units · fictional character",
+      "f.eyebrow": "FAQ", "f.h2": "What parents ask on the first call",
+      "q1": "Where do lessons take place?", "a1": "At my place in Rehovot, at yours (Rehovot, Ness Ziona and nearby), or on Zoom — with a shared whiteboard you keep after the lesson.",
+      "q2": "How long is a lesson?", "a2": "60 minutes. Before a test we can book an extended 90-minute session.",
+      "q3": "What if we need to cancel?", "a3": "Up to 12 hours before the lesson — no charge, no questions asked. After that, half a lesson is charged.",
+      "q4": "Can we study in pairs or a small group?", "a4": "Yes, up to three students at the same level. The price per student goes down; the pace stays personal.",
+      "q5": "Which exams do you prepare for?", "a5": "Every Bagrut paper at 3, 4 and 5 units, regular school tests, and placement tests for moving up a level.",
+      "q6": "How do we pay?", "a6": "By Bit, PayBox or bank transfer — after each lesson, or upfront for a pack. You get a receipt for every payment.",
+      "c.eyebrow": "Contact", "c.h2": "It starts with a ten-minute chat",
+      "c.sub": "Text or call, tell me the grade and what’s been getting in the way — and we’ll set up a first lesson.",
+      "c.demo": "This is a sample page: the number and the buttons are not active.",
+      "c.l1": "Phone", "c.l2": "Hours", "c.v2": "Sun–Thu\u00A014:00–21:00 · Fri\u00A09:00–13:00", "c.l3": "Area", "c.v3": "Rehovot, Ness Ziona & nearby · Zoom nationwide",
+      "foot.a": "© Michal · Math at eye level — a fictional business, for demonstration only",
+      "foot.b": "Want a page like this for your business? <a href=\"" + HOME + "\">Sochen 100 builds it for ₪100</a>"
+    },
+    ru: {
+      "meta.title": "Михаль · Математика человеческим языком — частные уроки в Реховоте и в Zoom (демо-страница)",
+      "meta.desc": "Демо-лендинг вымышленного бизнеса: частный преподаватель математики для 7–12 классов (багрут 3–5 единиц), Реховот и Zoom. Создано ИИ-агентом Sochen 100.",
+      "skip": "Перейти к содержанию",
+      "bar.text": "<b>Демо-страница</b> · Бизнес вымышленный · Создано ИИ-агентом Sochen 100",
+      "bar.link": "Сайт Sochen 100",
+      "brand.name": "Михаль", "brand.tag": "Математика человеческим языком",
+      "nav.aria": "Основная навигация", "lang.aria": "Выбор языка",
+      "nav.who": "Кому подойдёт", "nav.how": "Как это работает", "nav.price": "Цены", "nav.faq": "Вопросы", "nav.contact": "Связаться",
+      "hero.kicker": "Частные уроки · 7–12 классы · багрут 3–5 единиц",
+      "hero.h1": "Математика <mark>человеческим языком</mark>.",
+      "hero.lede": "Индивидуальные уроки математики в Реховоте и окрестностях или в Zoom — из любой точки. В темпе ученика, где не стыдно переспросить в третий раз, и с практикой, которая остаётся в голове после урока.",
+      "cta.wa": "Написать в WhatsApp", "cta.call": "Позвонить: <bdi>050‑000‑0000</bdi>",
+      "chip.1": "Первый урок — скидка 50%", "chip.2": "Очно или в Zoom", "chip.3": "Конспект и задания после каждого урока",
+      "graph.title": "Пример графика: оценка растёт с 58 до 92 за 12 недель",
+      "axis.y": "Оценка", "axis.x": "Недели", "graph.note": "вот оно, понимание", "graph.cap": "* График приведён только для иллюстрации",
+      "about.h": "Привет, я Михаль.",
+      "about.p": "Преподаю математику уже 12 лет — в классе и один на один. Уверена: глупых вопросов не бывает, бывают объяснения, которые пока не подошли.",
+      "st.1": "лет преподаю", "st.2": "учеников", "st.3": "единиц багрута",
+      "who.eyebrow": "Кому подойдёт",
+      "who.h2": "Всем, кто хоть раз сказал: «Математика — это не моё»",
+      "who.sub": "Так не бывает. Бывают пробелы, которые вовремя не закрыли, — и человек, который объяснит по-другому.",
+      "who.1t": "7–9 классы", "who.1d": "Закрываем пробелы в алгебре и геометрии, пока они не стали проблемой в старших классах.",
+      "who.2t": "3 единицы", "who.2d": "Сдать багрут уверенно: чёткая система, типовые задачи и никаких сюрпризов.",
+      "who.3t": "4–5 единиц", "who.3d": "Понимать, а не зубрить: функции, тригонометрия, анализ, вероятность и векторы.",
+      "who.4t": "Перед контрольной или багрутом", "who.4d": "Интенсив под конкретный экзамен: разбираем то, что действительно встречается, и решаем на время.",
+      "how.eyebrow": "Как это работает", "how.h2": "Три шага, без обязательств",
+      "how.sub": "Начинаем с малого, убеждаемся, что формат подходит, — и только потом продолжаем.",
+      "s1.t": "Знакомство", "s1.d": "Десять минут по телефону или в WhatsApp: какой класс, где застряли и какая цель.",
+      "s2.t": "Диагностический урок", "s2.d": "Решаем вместе несколько задач, находим настоящие пробелы и составляем план. За полцены.",
+      "s3.t": "Регулярные уроки и практика", "s3.d": "После каждого урока — конспект и точечные задания. Родителям — короткий отчёт раз в месяц.",
+      "price.eyebrow": "Цены", "price.h2": "Простые цены. Без мелкого шрифта.",
+      "price.sub": "Цена одинаковая — очно и в Zoom.",
+      "p1.t": "Один урок", "p1.u": "за урок 60 минут", "p1.a": "Очно или в Zoom", "p1.b": "Конспект после урока", "p1.c": "Без обязательств",
+      "p2.tag": "Самый выгодный", "p2.t": "Пакет из 5 уроков", "p2.u": "135 ₪ за урок · экономия 75 ₪",
+      "p2.a": "Всё, что входит в один урок", "p2.b": "Точечные задания между уроками", "p2.c": "Вопросы в WhatsApp между уроками", "p2.d": "Действует три месяца",
+      "p3.t": "Марафон перед багрутом", "p3.u": "4 часа интенсива под ваш экзамен",
+      "p3.a": "Карта тем, которые повторяются на экзаменах", "p3.b": "Полный вариант экзамена — на время", "p3.c": "Можно вдвоём: 290 ₪ с ученика",
+      "price.cta": "Записаться",
+      "price.note": "Первый урок — со скидкой 50%. Отмена не позднее чем за 12 часов до урока — бесплатно.",
+      "t.eyebrow": "Примеры отзывов", "t.h2": "Что говорят ученики и родители",
+      "t.fict": "Отзывы вымышлены и приведены только для примера — сам бизнес тоже вымышленный.",
+      "t1.q": "«На пробном экзамене я поднялся с 62 до 88. Впервые понял не только „как“, но и „почему“».", "t1.a": "Ученик 11 класса, 4 единицы · вымышленный персонаж",
+      "t2.q": "«Дочь перестала бояться уроков математики. Для меня это важнее любой оценки».", "t2.a": "Мама ученицы 9 класса · вымышленный персонаж",
+      "t3.q": "«Четыре часа марафона разложили всю тригонометрию по полочкам. Жаль, что не пришла раньше».", "t3.a": "Ученица 12 класса, 5 единиц · вымышленный персонаж",
+      "f.eyebrow": "Частые вопросы", "f.h2": "О чём спрашивают родители при первом разговоре",
+      "q1": "Где проходят уроки?", "a1": "У меня дома в Реховоте, у вас (Реховот, Нес-Циона и окрестности) или в Zoom — с общей доской, которая остаётся у вас после урока.",
+      "q2": "Сколько длится урок?", "a2": "60 минут. Перед контрольной можно назначить удлинённое занятие на 90 минут.",
+      "q3": "Что если нужно отменить урок?", "a3": "Не позднее чем за 12 часов до урока — бесплатно и без вопросов. Позже оплачивается половина урока.",
+      "q4": "Можно ли заниматься вдвоём или мини-группой?", "a4": "Да, до трёх учеников одного уровня. Цена на каждого ниже, а темп остаётся индивидуальным.",
+      "q5": "К каким экзаменам вы готовите?", "a5": "Ко всем вариантам багрута на 3, 4 и 5 единиц, к школьным контрольным и к тестам для перехода в группу уровнем выше.",
+      "q6": "Как оплатить?", "a6": "Через Bit, PayBox или банковским переводом — после каждого урока или заранее за пакет. На каждый платёж высылается квитанция.",
+      "c.eyebrow": "Контакты", "c.h2": "Всё начинается с десятиминутного разговора",
+      "c.sub": "Напишите или позвоните, расскажите, какой класс и что не получается, — и назначим первый урок.",
+      "c.demo": "Это демо-страница: номер и кнопки не работают.",
+      "c.l1": "Телефон", "c.l2": "Часы работы", "c.v2": "Вс–Чт\u00A014:00–21:00 · Пт\u00A09:00–13:00", "c.l3": "Район", "c.v3": "Реховот, Нес-Циона и окрестности · Zoom по всей стране",
+      "foot.a": "© Михаль · Математика человеческим языком — вымышленный бизнес, только для демонстрации",
+      "foot.b": "Хотите такую страницу для своего бизнеса? <a href=\"" + HOME + "\">Sochen 100 сделает её за 100 ₪</a>"
+    }
+  };
+
+  var DIR = { he: 'rtl', en: 'ltr', ru: 'ltr' };
+  var nodes = D.querySelectorAll('[data-i18n]');
+  var arias = D.querySelectorAll('[data-i18n-aria]');
+  var meta = D.querySelector('meta[name="description"]');
+  var HE = { "meta.title": D.title, "meta.desc": meta.getAttribute('content') };
+  var i, k;
+  for (i = 0; i < nodes.length; i++) { k = nodes[i].getAttribute('data-i18n'); if (!(k in HE)) HE[k] = nodes[i].innerHTML; }
+  for (i = 0; i < arias.length; i++) { k = arias[i].getAttribute('data-i18n-aria'); HE[k] = arias[i].getAttribute('aria-label'); }
+  T.he = HE;
+
+  function tr(t, key) { return (key in t) ? t[key] : HE[key]; }
+
+  function apply(lang, remember) {
+    if (!T[lang]) lang = 'he';
+    var t = T[lang], j, key, v;
+    H.setAttribute('lang', lang);
+    H.setAttribute('dir', DIR[lang]);
+    for (j = 0; j < nodes.length; j++) {
+      key = nodes[j].getAttribute('data-i18n'); v = tr(t, key);
+      if (nodes[j].innerHTML !== v) nodes[j].innerHTML = v;
+    }
+    for (j = 0; j < arias.length; j++) arias[j].setAttribute('aria-label', tr(t, arias[j].getAttribute('data-i18n-aria')));
+    D.title = tr(t, 'meta.title');
+    meta.setAttribute('content', tr(t, 'meta.desc'));
+    var bs = D.querySelectorAll('.langs button');
+    for (j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', String(bs[j].getAttribute('data-lang') === lang));
+    if (remember) {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        if (/^#(he|en|ru)$/.test(u.hash)) u.hash = '';
+        history.replaceState(null, '', u.toString());
+      } catch (e) { /* כתובת מקומית: ממשיכים בלי לעדכן את שורת הכתובת */ }
+    }
+  }
+
+  function wanted() {
+    var m = /[?&]lang=(he|en|ru)(?:&|$)/.exec(location.search);
+    if (m) return m[1];
+    m = /^#(he|en|ru)$/.exec(location.hash);
+    return m ? m[1] : 'he';
+  }
+
+  D.querySelector('.langs').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-lang]') : null;
+    if (b) apply(b.getAttribute('data-lang'), true);
+  });
+  window.addEventListener('hashchange', function () {
+    var m = /^#(he|en|ru)$/.exec(location.hash);
+    if (m) apply(m[1], false);
+  });
+
+  var first = wanted();
+  if (first !== 'he') apply(first, false);
+})();
+</script>
+</body>
+</html>
