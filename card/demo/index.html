@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כרטיס ביקור דיגיטלי לדוגמה: נטע לוי, אדריכלית · סוכן 100</title>
+<meta name="description" content="כרטיס ביקור דיגיטלי לדוגמה. העסק והפרטים בדויים. נבנה בידי סוכן AI.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E4A3C">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF7F0; --ink:#1B1F1C; --soft:#3E4540; --muted:#6B716B; --hair:#D9D3C5;
+  --accent:#1E4A3C; --accent-d:#163A2F; --cream:#F3EEE1;
+  --serif:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;
+  --sans:"Heebo","Noto Sans Hebrew",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#ECE7DA;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;min-height:100vh}
+a{color:inherit}
+.demo-bar{background:var(--ink);color:#E9E5D8;font:400 13px/1.5 var(--sans);text-align:center;padding:9px 16px}
+.demo-bar a{color:#fff;text-decoration-color:#B24A12;text-underline-offset:.2em}
+.demo-bar b{font-weight:500}
+.stage{padding:20px 14px 40px}
+.card{max-width:400px;margin:0 auto;background:var(--paper);box-shadow:0 22px 40px -28px rgba(30,40,30,.45);overflow:hidden}
+.top{background:var(--accent);color:var(--cream);text-align:center;padding:34px 24px 30px}
+.mono{width:104px;height:104px;display:block;margin:0 auto}
+.mono text{font-family:var(--serif);font-weight:900;font-size:50px;fill:var(--cream)}
+.mono rect{fill:none;stroke:var(--cream);stroke-width:1.2}
+.head{padding:26px 24px 0;text-align:center}
+.name{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.1;margin:0;color:var(--accent-d)}
+.role{font-weight:500;font-size:16px;color:var(--muted);margin:8px 0 0}
+.line{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--soft);margin:18px auto 0;max-width:20em;text-wrap:balance}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:26px 24px 0}
+.grid a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 10px;border:1.5px solid var(--accent);color:var(--accent-d);text-decoration:none;font-weight:600;font-size:16px;background:transparent}
+.grid a:hover,.grid a:focus-visible{background:#E4EAE3;outline:none}
+.grid a.wide{grid-column:1 / -1;background:var(--accent);color:var(--cream)}
+.grid a.wide:hover,.grid a.wide:focus-visible{background:var(--accent-d)}
+.acts{display:flex;flex-direction:column;gap:10px;padding:18px 24px 30px}
+.acts button{font:600 16px/1 var(--sans);min-height:50px;padding:15px 14px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.acts button.ghost{background:transparent;color:var(--ink)}
+.acts button:hover,.acts button:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;outline:none}
+.acts button.ghost:hover,.acts button.ghost:focus-visible{background:#E4EAE3;color:var(--accent-d);border-color:var(--accent-d)}
+.status{min-height:22px;margin:0;padding:0 24px 22px;text-align:center;font-size:14px;color:var(--muted)}
+.note{max-width:400px;margin:16px auto 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center;padding-inline:10px}
+@media (min-width:700px){.stage{padding-top:40px}}
+</style>
+</head>
+<body>
+<div class="demo-bar">כרטיס לדוגמה · העסק בדוי · נבנה בידי <a href="https://roi-chocron.github.io/sochen100/card/">סוכן 100 (סוכן AI)</a></div>
+
+<main class="stage">
+  <article class="card" aria-labelledby="nm">
+    <div class="top">
+      <svg class="mono" viewBox="0 0 104 104" role="img" aria-label="נל">
+        <rect x="3" y="3" width="98" height="98"/>
+        <text x="52" y="66" text-anchor="middle" direction="rtl">נל</text>
+      </svg>
+    </div>
+    <header class="head">
+      <h1 class="name" id="nm">נטע לוי</h1>
+      <p class="role">אדריכלות ופנים</p>
+      <p class="line">מתכננת בתים ודירות, מהשרטוט הראשון ועד הפרט האחרון בארון המטבח.</p>
+    </header>
+
+    <nav class="grid" aria-label="יצירת קשר">
+      <a class="wide" href="#">חיוג: 050-000-0000</a>
+      <a href="#">ווטסאפ</a>
+      <a href="#">מייל</a>
+      <a href="#">ניווט למשרד</a>
+      <a href="#">אינסטגרם</a>
+    </nav>
+
+    <div class="acts">
+      <button type="button" id="save">שמירה לאנשי קשר</button>
+      <button type="button" class="ghost" id="share">שיתוף הכרטיס</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </article>
+  <p class="note">הכפתורים כאן קישורי דמה. בכרטיס אמיתי הם פותחים את האפליקציה המתאימה עם הפרטים שלכם.</p>
+</main>
+
+<script>
+(function(){
+  var status=document.getElementById('status');
+  function say(t){status.textContent=t}
+
+  document.getElementById('save').addEventListener('click',function(){
+    var lines=[
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:לוי;נטע;;;',
+      'FN:נטע לוי',
+      'ORG:נטע לוי אדריכלות ופנים (דוגמה)',
+      'TITLE:אדריכלית',
+      'TEL;TYPE=CELL:050-000-0000',
+      'NOTE:כרטיס לדוגמה. העסק והפרטים בדויים.',
+      'END:VCARD'
+    ];
+    var blob=new Blob([lines.join('\r\n')],{type:'text/vcard;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='netta-levi-demo.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    say('הקובץ ירד. פותחים אותו כדי לשמור לאנשי הקשר.');
+  });
+
+  document.getElementById('share').addEventListener('click',function(){
+    var data={title:'נטע לוי · אדריכלות ופנים',text:'כרטיס ביקור דיגיטלי לדוגמה',url:location.href};
+    if(navigator.share){
+      navigator.share(data).catch(function(e){
+        if(e && e.name!=='AbortError') copy();
+      });
+      return;
+    }
+    copy();
+  });
+
+  function copy(){
+    var url=location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){say('הקישור הועתק.')},function(){say('העתיקו את הקישור מהשורה: '+url)});
+    } else {
+      say('העתיקו את הקישור מהשורה: '+url);
+    }
+  }
+})();
+</script>
+</body>
+</html>
