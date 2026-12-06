@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הזמנה לדוגמה: החתונה של נועה ואיתי · סוכן 100</title>
+<meta name="description" content="דוגמה להזמנה דיגיטלית לחתונה, שנבנתה בידי סוכן AI. הזוג בדוי.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE4; --card:#FBF8F1; --ink:#2A2A26; --soft:#55564E; --muted:#7B7C72;
+  --sage:#5E6B50; --sage-d:#445039; --clay:#B56B4A; --line:#CFC8B4;
+  --serif:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;
+  --sans:"Heebo","Noto Sans Hebrew",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6}
+a{color:inherit}
+.demo-bar{background:var(--ink);color:#EDE8DA;font:400 13px/1.5 var(--sans);text-align:center;padding:9px 16px}
+.demo-bar a{color:#fff;text-decoration-color:var(--clay);text-underline-offset:.2em}
+.demo-bar b{font-weight:500}
+.stage{padding:28px 14px 56px}
+.card{position:relative;max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);padding:14px;box-shadow:0 1px 0 #fff inset,0 18px 40px -26px rgba(40,40,30,.35)}
+.frame{border:1px solid var(--sage);padding:44px 26px 40px;text-align:center;position:relative}
+.frame::before{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+.sprig{display:block;width:150px;height:auto;margin:0 auto 18px;color:var(--sage)}
+.pre{font:500 13px/1.6 var(--sans);letter-spacing:.14em;color:var(--clay);margin:0 0 6px}
+.open{font-size:19px;color:var(--soft);margin:0 auto 26px;max-width:18em;text-wrap:balance}
+.names{margin:0;font-weight:300;font-size:clamp(58px,17vw,84px);line-height:1;letter-spacing:-.01em;color:var(--sage-d)}
+.names span{display:block}
+.names .and{font-size:.42em;font-weight:400;color:var(--clay);margin:.15em 0;line-height:1.1}
+.rule{width:44px;height:1px;background:var(--clay);margin:30px auto}
+.date-big{font-weight:500;font-size:27px;line-height:1.3;margin:0}
+.date-he{font:400 15px/1.5 var(--sans);color:var(--muted);margin:6px 0 0}
+.times{display:grid;grid-template-columns:1fr 1fr;margin:30px auto 0;max-width:340px}
+.times div{padding:4px 8px}
+.times div+div{border-inline-start:1px solid var(--line)}
+.times b{display:block;font:500 12.5px var(--sans);letter-spacing:.1em;color:var(--muted);font-weight:500}
+.times span{font-weight:500;font-size:30px;font-variant-numeric:lining-nums}
+.venue{margin:32px 0 0}
+.venue b{display:block;font-weight:700;font-size:25px}
+.venue span{font:400 15.5px/1.6 var(--sans);color:var(--soft)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:34px auto 0;max-width:340px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.count div{padding:14px 2px 12px}
+.count div+div{border-inline-start:1px solid var(--line)}
+.count strong{display:block;font-weight:500;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums lining-nums}
+.count small{font:400 12.5px var(--sans);color:var(--muted)}
+.count-cap{font:400 14px var(--sans);color:var(--muted);margin:10px 0 0}
+.acts{display:flex;flex-direction:column;gap:12px;margin:34px auto 0;max-width:340px}
+.btn{display:block;text-decoration:none;font:500 18px/1 var(--sans);padding:17px 20px;border:1.5px solid var(--sage-d);text-align:center}
+.btn.main{background:var(--sage-d);color:#fff}
+.btn.main:hover,.btn.main:focus-visible{background:var(--clay);border-color:var(--clay)}
+.btn.alt{color:var(--sage-d);background:transparent}
+.btn.alt:hover,.btn.alt:focus-visible{background:#E8E7D8}
+.btn:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.parents{margin:36px 0 0;font-size:17px;line-height:1.7;color:var(--soft)}
+.parents em{display:block;font-style:normal;font:400 13px var(--sans);letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.note{max-width:520px;margin:18px auto 0;font:400 13px/1.6 var(--sans);color:var(--muted);text-align:center;padding-inline:10px}
+.rise{opacity:0;transform:translateY(12px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.rise.d1{animation-delay:.12s}.rise.d2{animation-delay:.3s}.rise.d3{animation-delay:.5s}
+@keyframes rise{to{opacity:1;transform:none}}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease-out .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;animation:none}.draw path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}}
+@media (min-width:700px){.stage{padding-top:48px}.frame{padding:60px 48px 52px}.card{max-width:560px}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>הזמנה לדוגמה</b> · הזוג בדוי · נבנתה בידי <a href="https://roi-chocron.github.io/sochen100/invite/">סוכן 100 (סוכן AI)</a></div>
+
+<main class="stage">
+  <article class="card">
+    <div class="frame">
+      <svg class="sprig draw" viewBox="0 0 150 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+        <path pathLength="1" d="M10 36 C45 20 105 20 140 36"/>
+        <path pathLength="1" d="M75 26 L75 12"/>
+        <path pathLength="1" d="M40 28 C34 20 36 14 44 12 C48 20 46 25 40 28Z"/>
+        <path pathLength="1" d="M60 24 C53 16 55 9 63 7 C67 15 66 21 60 24Z"/>
+        <path pathLength="1" d="M110 28 C116 20 114 14 106 12 C102 20 104 25 110 28Z"/>
+        <path pathLength="1" d="M90 24 C97 16 95 9 87 7 C83 15 84 21 90 24Z"/>
+        <path pathLength="1" d="M75 12 C70 6 72 2 75 1 C78 2 80 6 75 12Z"/>
+      </svg>
+      <div class="rise">
+        <p class="pre">מתחתנים</p>
+        <p class="open">בשמחה גדולה אנחנו מזמינים אתכם לחגוג איתנו את היום שבו נעמוד תחת החופה.</p>
+      </div>
+      <h1 class="names rise d1"><span>נועה</span><span class="and">ו</span><span>איתי</span></h1>
+      <div class="rule rise d2"></div>
+      <div class="rise d2">
+        <p class="date-big">יום חמישי, 17 ביוני 2027</p>
+        <p class="date-he">י״ב בסיוון תשפ״ז</p>
+        <div class="times">
+          <div><b>קבלת פנים</b><span>19:30</span></div>
+          <div><b>חופה</b><span>20:30</span></div>
+        </div>
+        <p class="venue"><b>אולם לדוגמה</b><span>דרך הכרמים 1, עמק הדוגמה<br>מקום בדוי, לא קיים</span></p>
+      </div>
+      <div class="rise d3">
+        <div class="count" id="count" aria-live="off">
+          <div><strong id="cd-d">0</strong><small>ימים</small></div>
+          <div><strong id="cd-h">0</strong><small>שעות</small></div>
+          <div><strong id="cd-m">0</strong><small>דקות</small></div>
+          <div><strong id="cd-s">0</strong><small>שניות</small></div>
+        </div>
+        <p class="count-cap" id="cd-cap">עד קבלת הפנים</p>
+        <div class="acts">
+          <a class="btn main" href="#">אישור הגעה בווטסאפ</a>
+          <a class="btn alt" href="#">ניווט לאולם</a>
+        </div>
+        <p class="parents"><em>בשמחה, ההורים</em>משפחת לוי ומשפחת אביב</p>
+      </div>
+    </div>
+  </article>
+  <p class="note">הכפתורים כאן קישורי דמה. בהזמנה אמיתית הם פותחים ניווט לאולם והודעת ווטסאפ מוכנה.</p>
+</main>
+
+<script>
+(function(){
+  var target=new Date('2027-06-17T19:30:00+03:00').getTime();
+  var ids=['d','h','m','s'].map(function(k){return document.getElementById('cd-'+k)});
+  function tick(){
+    var t=Math.max(0,target-Date.now()),s=Math.floor(t/1000);
+    var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+    for(var i=0;i<4;i++)ids[i].textContent=v[i];
+    if(t===0)document.getElementById('cd-cap').textContent='היום חוגגים';
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
